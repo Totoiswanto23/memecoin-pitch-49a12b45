@@ -19,6 +19,12 @@ if (ENTRY.trim().length === 0) {
 if (ENTRY !== ENTRY.trim()) {
   throw new Error("ENTRY must not start or end with whitespace");
 }
+if (!ENTRY.endsWith(".")) {
+  throw new Error("ENTRY must be a single sentence ending with a period");
+}
+if (ENTRY.indexOf(".") !== ENTRY.length - 1) {
+  throw new Error("ENTRY must be a single sentence (one period, at the end)");
+}
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8"); // no trailing newline
